@@ -1,64 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- fitsSystemWindows iç boşluğu ezdiği için kenar boşluğu içteki düzendedir. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <TextView
-            style="@style/Big"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="3"
-            android:autoSizeMaxTextSize="46sp"
-            android:autoSizeMinTextSize="24sp"
-            android:autoSizeTextType="uniform"
-            android:maxLines="2"
+            android:layout_weight="1"
             android:gravity="center"
-            android:text="@string/wake_title"
-            android:textColor="@color/accent" />
+            android:orientation="vertical">
 
-        <TextClock
-            android:id="@+id/clock"
-            style="@style/Big"
-            android:layout_height="0dp"
-            android:layout_weight="4"
-            android:autoSizeMaxTextSize="110sp"
-            android:autoSizeMinTextSize="40sp"
-            android:autoSizeTextType="uniform"
-            android:format12Hour="HH:mm"
-            android:format24Hour="HH:mm"
-            android:timeZone="Europe/Istanbul"
-            android:maxLines="1"
-            android:gravity="center" />
+            <TextView
+                style="@style/Big"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:autoSizeMaxTextSize="46sp"
+                android:autoSizeMinTextSize="24sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="2"
+                android:gravity="center"
+                android:text="@string/wake_title"
+                android:textColor="@color/accent" />
 
-        <TextView
-            android:id="@+id/time"
-            style="@style/Big"
-            android:gravity="center"
+            <TextClock
+                android:id="@+id/clock"
+                style="@style/Big"
+                android:layout_height="0dp"
+                android:layout_weight="4"
+                android:autoSizeMaxTextSize="110sp"
+                android:autoSizeMinTextSize="40sp"
+                android:autoSizeTextType="uniform"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:timeZone="Europe/Istanbul"
+                android:maxLines="1"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/time"
+                style="@style/Big"
+                android:gravity="center"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/snooze"
+            style="@style/BigButton"
+            android:minHeight="96dp"
+            android:text="@string/snooze"
             android:textSize="28sp" />
+
+        <Button
+            android:id="@+id/stop"
+            style="@style/BigButton"
+            android:background="@drawable/btn_red"
+            android:minHeight="150dp"
+            android:text="@string/stop"
+            android:textSize="46sp" />
     </LinearLayout>
-
-    <Button
-        android:id="@+id/snooze"
-        style="@style/BigButton"
-        android:minHeight="96dp"
-        android:text="@string/snooze"
-        android:textSize="28sp" />
-
-    <Button
-        android:id="@+id/stop"
-        style="@style/BigButton"
-        android:background="@drawable/btn_red"
-        android:minHeight="150dp"
-        android:text="@string/stop"
-        android:textSize="46sp" />
-</LinearLayout>
+</FrameLayout>

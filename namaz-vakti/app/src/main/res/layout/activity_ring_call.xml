@@ -1,70 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- fitsSystemWindows iç boşluğu ezdiği için kenar boşluğu içteki düzendedir. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/calling"
-        style="@style/Big"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
-        android:text="@string/calling"
-        android:textSize="26sp" />
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
-            android:id="@+id/message"
+            android:id="@+id/calling"
             style="@style/Big"
-            android:layout_height="0dp"
-            android:layout_weight="4"
-            android:autoSizeMaxTextSize="46sp"
-            android:autoSizeMinTextSize="24sp"
-            android:autoSizeTextType="uniform"
-            android:maxLines="3"
+            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:textColor="@color/accent" />
+            android:text="@string/calling"
+            android:textSize="26sp" />
 
-        <TextView
-            style="@style/Big"
-            android:gravity="center"
-            android:text="@string/ring_time_label"
-            android:textSize="24sp" />
-
-        <TextView
-            android:id="@+id/time"
-            style="@style/Big"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="3"
-            android:autoSizeMaxTextSize="80sp"
-            android:autoSizeMinTextSize="36sp"
-            android:autoSizeTextType="uniform"
-            android:maxLines="1"
-            android:gravity="center" />
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/message"
+                style="@style/Big"
+                android:layout_height="0dp"
+                android:layout_weight="4"
+                android:autoSizeMaxTextSize="46sp"
+                android:autoSizeMinTextSize="24sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="3"
+                android:gravity="center"
+                android:textColor="@color/accent" />
+
+            <TextView
+                style="@style/Big"
+                android:gravity="center"
+                android:text="@string/ring_time_label"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/time"
+                style="@style/Big"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:autoSizeMaxTextSize="80sp"
+                android:autoSizeMinTextSize="36sp"
+                android:autoSizeTextType="uniform"
+                android:maxLines="1"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/answer"
+            style="@style/BigButton"
+            android:background="@drawable/btn_green"
+            android:minHeight="110dp"
+            android:text="@string/answer"
+            android:textSize="46sp" />
+
+        <Button
+            android:id="@+id/stop"
+            style="@style/BigButton"
+            android:background="@drawable/btn_red"
+            android:minHeight="110dp"
+            android:text="@string/stop"
+            android:textSize="46sp" />
     </LinearLayout>
-
-    <Button
-        android:id="@+id/answer"
-        style="@style/BigButton"
-        android:background="@drawable/btn_green"
-        android:minHeight="110dp"
-        android:text="@string/answer"
-        android:textSize="46sp" />
-
-    <Button
-        android:id="@+id/stop"
-        style="@style/BigButton"
-        android:background="@drawable/btn_red"
-        android:minHeight="110dp"
-        android:text="@string/stop"
-        android:textSize="46sp" />
-</LinearLayout>
+</FrameLayout>

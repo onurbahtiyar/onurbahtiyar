@@ -9,7 +9,6 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
-import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -132,14 +131,18 @@ class RingService : Service() {
             .build()
             .also(audio::requestAudioFocus)
 
-        val bundled = Uri.parse("android.resource://$packageName/${R.raw.alarm}")
-        // Telefonun kendi sesi okunamıyorsa (silinmiş dosya, kilitli açılış) uygulamadaki ses çalar.
-        val own = runCatching { RingtoneManager.getActualDefaultRingtoneUri(this, type) }.getOrNull()
-        for (uri in listOfNotNull(own, bundled)) {
+        val own = { p: MediaPlayer ->
+            p.setDataSource(this, checkNotNull(RingtoneManager.getActualDefaultRingtoneUri(this, type)))
+        }
+        // Kaynağa adresle ("android.resource://") değil doğrudan erişilir: yoksa kaynak küçültme
+        // dosyayı kullanılmıyor sanıp içini boşaltır ve yayın sürümünde ses çıkmaz.
+        val bundled = { p: MediaPlayer -> resources.openRawResourceFd(R.raw.alarm).use(p::setDataSource) }
+        // Telefonun kendi sesi yoksa ya da okunamıyorsa (silinmiş dosya, kilitli açılış) uygulamadaki ses çalar.
+        for (source in listOf(own, bundled)) {
             val p = MediaPlayer()
             try {
                 p.setAudioAttributes(attrs)
-                p.setDataSource(this, uri)
+                source(p)
                 p.isLooping = true
                 p.prepare()
                 p.start()
@@ -147,7 +150,7 @@ class RingService : Service() {
                 if (fadeIn) fade(p, 0)
                 return
             } catch (e: Exception) {
-                Log.w(TAG, "çalınamadı: $uri", e)
+                Log.w(TAG, "ses çalınamadı", e)
                 p.release()
             }
         }

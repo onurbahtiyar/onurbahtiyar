@@ -163,7 +163,8 @@ def main(v1, v2):
     if any("Eksik izin" in n.get("text", "") for n in screen()):
         raise SystemExit("  ✗ izinler verildiği hâlde uyarı görünüyor")
 
-    print("Sabah alarmı (telefon kilitli ve uykuda)", flush=True)
+    print("Sabah alarmı (telefon kilitli ve uykuda, telefonun alarm sesi seçilmemiş)", flush=True)
+    sh("settings delete system alarm_alert")
     open_settings()
     tap("Sabah alarmını dene", scroll=True)
     sleep_phone()
@@ -203,7 +204,8 @@ def main(v1, v2):
     wake_phone()
 
     print("Telefon yeniden başlıyor", flush=True)
-    adb("reboot")
+    # "adb reboot" Android'i düzgün kapatmadığından az önce verilen izinler diske yazılmayabilir.
+    adb("shell", "svc power reboot", check=False)
     time.sleep(10)
     adb("wait-for-device", timeout=300)
     until("telefon açıldı", lambda: sh("getprop sys.boot_completed").strip() == "1", 300)
@@ -213,6 +215,7 @@ def main(v1, v2):
     serve(v2)
     assert version() == 1
     until("günlük denetim kurulu", lambda: PKG in sh(f"dumpsys jobscheduler {PKG}"))
+    print("  kurulum izni:", sh(f"appops get {PKG} REQUEST_INSTALL_PACKAGES").strip(), flush=True)
     sh(f"cmd jobscheduler run -f {PKG} 1")
     if sdk >= 31:
         until("yeni sürüm kimseye sormadan kuruldu", lambda: version() == 2, 90)
