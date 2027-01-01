@@ -45,6 +45,7 @@ def until(what, probe, seconds=40):
             return value
         if time.time() > end:
             shot("HATA")
+            explain()
             raise SystemExit(f"  ✗ {what} ({seconds} sn beklendi)")
         time.sleep(1)
 
@@ -55,18 +56,31 @@ def shot(name):
     (SHOTS / f"{name}.png").write_bytes(png)
 
 
-def find(*texts):
-    """Ekrandaki ilk eşleşen yazının ortası."""
+def screen():
     sh("rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml")
     try:
-        root = ET.fromstring(sh("cat /sdcard/ui.xml"))
+        return list(ET.fromstring(sh("cat /sdcard/ui.xml")).iter("node"))
     except ET.ParseError:
-        return None
-    for node in root.iter("node"):
-        if any(t.lower() in node.get("text", "").lower() for t in texts):
+        return []
+
+
+def find(*texts):
+    """Yazısı verilenlerden birine tam eşit olan ilk öğenin ortası."""
+    wanted = {t.lower() for t in texts}
+    for node in screen():
+        if node.get("text", "").lower() in wanted:
             x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
             return (x1 + x2) // 2, (y1 + y2) // 2
     return None
+
+
+def explain():
+    """Başarısızlıkta nedeni günlükten anlaşılsın."""
+    print("--- ekrandaki yazılar:", [n.get("text") for n in screen() if n.get("text")])
+    print("--- odak:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"))
+    print("--- alarmlar:", sh(f"dumpsys alarm | grep {PKG} | head -20"))
+    print("--- sesler:", sh("dumpsys audio | grep -E 'usage=' | head -20"))
+    print("--- günlük:", sh("logcat -d | grep -E 'NamazVakti|AndroidRuntime' | tail -40"), flush=True)
 
 
 def tap(*texts, scroll=False, seconds=40):
@@ -82,10 +96,8 @@ def tap(*texts, scroll=False, seconds=40):
 
 
 def alarms():
-    """Kurulu alarm sayısı ve bunlardan telefonun alarm saati olarak kurulanlar."""
-    dump = sh("dumpsys alarm")
-    pending = dump.split("Pending alarms per uid")[0].split("Past-due")[0]
-    return len(re.findall(rf"Alarm\{{\S+ type 0 .*{re.escape(PKG)}\}}", pending))
+    """Kurulu alarm sayısı; aynı alarm dökümde birden çok yerde geçebilir."""
+    return len(set(re.findall(rf"Alarm\{{(\S+) .*{re.escape(PKG)}\}}", sh("dumpsys alarm"))))
 
 
 def focused(name):
@@ -141,12 +153,14 @@ def main(v1, v2):
     tap("Adana")
     tap("Merkez", "TAMAM")
     until("üç uyarı da kuruldu", lambda: alarms() == 3)
+    time.sleep(5)
     shot("ayarlar")
-    tap("ANA EKRAN", scroll=False) if find("ANA EKRAN") else sh("input keyevent KEYCODE_BACK")
+    print("  konum:", next((n.get("text") for n in screen() if "Adana" in n.get("text", "")), "?"), flush=True)
+    tap("ANA EKRAN")
     until("ana ekranda sıradaki namaz var", lambda: find("SIRADAKİ NAMAZ"))
     time.sleep(3)
     shot("ana")
-    if find("Eksik izin"):
+    if any("Eksik izin" in n.get("text", "") for n in screen()):
         raise SystemExit("  ✗ izinler verildiği hâlde uyarı görünüyor")
 
     print("Sabah alarmı (telefon kilitli ve uykuda)", flush=True)
