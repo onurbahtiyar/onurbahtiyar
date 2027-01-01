@@ -22,16 +22,58 @@ jobs:
       run:
         working-directory: namaz-vakti
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
       - name: Test ve derleme
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
 
+  telefon:
+    # Bozuk bir sürüm kendiliğinden telefonlara gideceği için, yayından önce gerçek Android'de denenir.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 30, 34, 36]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Deneme sürümleri
+        working-directory: namaz-vakti
+        run: |
+          for v in 1 2; do
+            NAMAZ_VERSION_CODE=$v ./gradlew --no-daemon assembleDeneme
+            cp app/build/outputs/apk/deneme/app-deneme.apk "surum$v.apk"
+          done
+      - name: Donanım hızlandırma
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Telefonda dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          working-directory: namaz-vakti
+          script: python3 ci/telefon_testi.py surum1.apk surum2.apk
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ekranlar-${{ matrix.api }}
+          path: namaz-vakti/ekranlar
+
   release:
-    needs: build
+    needs: [build, telefon]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -40,8 +82,8 @@ jobs:
       run:
         working-directory: namaz-vakti
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21

@@ -43,6 +43,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.findByName("release")
         }
+        // ci/telefon_testi.py için: yayınlananla aynı kod, ama güncellemeyi yerel sunucudan alır.
+        create("deneme") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            buildConfigField("String", "RELEASE_BASE", "\"http://10.0.2.2:8099/\"")
+        }
     }
 
     buildFeatures { buildConfig = true }
