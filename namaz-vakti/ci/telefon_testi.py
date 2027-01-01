@@ -17,6 +17,7 @@ import sys
 import threading
 import time
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -112,6 +113,16 @@ def version():
     return int(re.search(r"versionCode=(\d+)", sh(f"dumpsys package {PKG}")).group(1))
 
 
+def set_clock():
+    """Saati Türkiye'de 10:00 yap: yıl boyunca yakınında vakit yoktur, gerçek uyarılar araya girmez."""
+    adb("root", check=False)
+    time.sleep(3)
+    adb("wait-for-device")
+    ten = datetime.now(timezone(timedelta(hours=3))).replace(hour=10, minute=0, second=0, microsecond=0)
+    sh(f"settings put global auto_time 0; date -u @{int(ten.timestamp())}")
+    until("saat 10:00", lambda: abs(int(sh("date +%s")) - ten.timestamp()) < 60)
+
+
 def open_settings():
     sh("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
     sh(f"am start -W -n {PKG}/.MainActivity")
@@ -141,6 +152,7 @@ def serve(apk):
 def main(v1, v2):
     sdk = int(sh("getprop ro.build.version.sdk"))
     print(f"Android SDK {sdk}", flush=True)
+    set_clock()
 
     print("Kurulum", flush=True)
     sh(f"pm uninstall {PKG}")
@@ -210,6 +222,7 @@ def main(v1, v2):
     adb("wait-for-device", timeout=300)
     until("telefon açıldı", lambda: sh("getprop sys.boot_completed").strip() == "1", 300)
     until("uygulama açılmadan alarmlar geri kuruldu", lambda: alarms() == 3, 120)
+    set_clock()
 
     print("Otomatik güncelleme (uygulama kapalıyken)", flush=True)
     serve(v2)
