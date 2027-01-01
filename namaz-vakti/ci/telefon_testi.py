@@ -228,6 +228,8 @@ def main(v1, v2):
     serve(v2)
     assert version() == 1
     until("günlük denetim kurulu", lambda: PKG in sh(f"dumpsys jobscheduler {PKG}"))
+    # Android, açılıştan sonraki ilk 30 saniyede sessiz kuruluma izin vermez.
+    until("telefon bir dakikadır açık", lambda: float(sh("cat /proc/uptime").split()[0]) > 60, 90)
     print("  kurulum izni:", sh(f"appops get {PKG} REQUEST_INSTALL_PACKAGES").strip(), flush=True)
     sh(f"cmd jobscheduler run -f {PKG} 1")
     if sdk >= 31:

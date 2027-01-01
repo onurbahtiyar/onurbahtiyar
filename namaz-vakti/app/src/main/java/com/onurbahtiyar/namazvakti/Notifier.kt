@@ -108,6 +108,8 @@ object Notifier {
         manager(ctx).notify(ID_UPDATE, n)
     }
 
+    fun clearUpdate(ctx: Context) = manager(ctx).cancel(ID_UPDATE)
+
     private fun action(ctx: Context, title: String, pi: PendingIntent) =
         Notification.Action.Builder(Icon.createWithResource(ctx, R.drawable.ic_moon), title, pi).build()
 

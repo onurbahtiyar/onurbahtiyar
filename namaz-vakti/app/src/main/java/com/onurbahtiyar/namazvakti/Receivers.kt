@@ -35,6 +35,7 @@ class SystemReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         Log.i(TAG, "yeniden kuruluyor: ${intent.action}")
         AlarmScheduler.scheduleAll(ctx)
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) Notifier.clearUpdate(ctx)
         if (ctx.getSystemService(android.os.UserManager::class.java).isUserUnlocked) SyncJob.schedule(ctx)
     }
 }

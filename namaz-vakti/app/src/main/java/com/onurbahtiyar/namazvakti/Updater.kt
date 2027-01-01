@@ -128,6 +128,7 @@ class InstallReceiver : BroadcastReceiver() {
                 @Suppress("DEPRECATION")
                 val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
                 confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                Log.i(TAG, "güncelleme onay istiyor")
                 Prefs(ctx).updateStatus = "Yeni sürüm onay bekliyor"
                 if (App.onScreen) ctx.startActivity(confirm) else Notifier.updateReady(ctx, confirm)
             }
