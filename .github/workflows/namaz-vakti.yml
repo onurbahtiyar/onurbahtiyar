@@ -67,12 +67,6 @@ jobs:
           disable-animations: true
           working-directory: namaz-vakti
           script: python3 ci/telefon_testi.py surum1.apk surum2.apk
-      - name: GEÇİCİ ekranlar günlükte
-        if: always()
-        working-directory: namaz-vakti
-        run: |
-          which convert magick || sudo apt-get install -y -qq imagemagick >/dev/null
-          for f in ekranlar/*.png; do convert "$f" -resize 360x -quality 70 /tmp/o.jpg && echo "IMG $(basename "$f" .png) $(base64 -w0 /tmp/o.jpg)"; done
       - uses: actions/upload-artifact@v5
         if: always()
         with:

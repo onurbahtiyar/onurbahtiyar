@@ -49,7 +49,7 @@ class SettingsActivity : Activity() {
         if (Build.MANUFACTURER.lowercase(Locale.ROOT) in restrictive) {
             findViewById<View>(R.id.vendor_hint).visibility = View.VISIBLE
         }
-        if (savedInstanceState == null && prefs.city81 == null) pickCity()
+        if (prefs.city81 == null) pickCity()
     }
 
     override fun onResume() {

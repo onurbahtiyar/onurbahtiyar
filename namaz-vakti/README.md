@@ -40,9 +40,17 @@ Bunun için depoda iki gizli değer gerekir (*Settings › Secrets and variables
 Anahtar dosyası depoya konmaz, ama **mutlaka yedeklenmelidir**: kaybolursa telefonlardaki uygulama bir daha
 güncellenemez, silinip yeniden kurulması gerekir.
 
+### Android geliştirici doğrulaması
+
+Google, 2027'de Play Store dışından kurulan uygulamalar için geliştirici doğrulamasını dünya geneline yayıyor.
+Bu, telefonun ülkesinde başladığında kayıtsız uygulamaların kurulumu ve **güncellemesi** engellenebilir. Çözüm:
+[Android Developer Console](https://developer.android.com/developer-verification)'da ücretsiz "sınırlı dağıtım"
+hesabı açıp (50 cihaza kadar) `com.onurbahtiyar.namazvakti` paketini yukarıdaki imza anahtarıyla kaydetmek.
+
 ## Geliştirme
 
 ```bash
 ./gradlew testDebugUnitTest   # testler
 ./gradlew assembleDebug       # deneme APK'sı
+./gradlew assembleDeneme      # ci/telefon_testi.py için, yayınla aynı şekilde küçültülmüş APK
 ```

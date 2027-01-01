@@ -78,7 +78,12 @@ class MainActivity : Activity() {
     }
 
     private fun draw() {
-        val r = repo ?: return
+        val r = repo
+        if (r == null) {
+            find<TextView>(R.id.next_name).text = "Şehir seçilmedi"
+            find<TextView>(R.id.next_left).text = "AYARLAR düğmesine basın"
+            return
+        }
         val now = Instant.now()
         val (next, at) = Schedule.nextPrayer(now, r::day)
         find<TextView>(R.id.next_name).text = next.label
