@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/back"
+            style="@style/BigButton"
+            android:layout_marginTop="0dp"
+            android:background="@drawable/btn_accent"
+            android:text="@string/back"
+            android:textColor="@color/on_accent" />
+
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_place" />
+
+        <Button
+            android:id="@+id/place"
+            style="@style/BigButton" />
+
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_permissions" />
+
+        <LinearLayout
+            android:id="@+id/permissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/vendor_hint"
+            style="@style/Big"
+            android:layout_marginTop="14dp"
+            android:text="@string/vendor_hint"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/app_info"
+            style="@style/BigButton"
+            android:text="@string/app_info"
+            android:textSize="20sp" />
+
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_alerts" />
+
+        <Switch
+            android:id="@+id/wake_switch"
+            style="@style/BigSwitch"
+            android:text="@string/wake_switch" />
+
+        <Button
+            android:id="@+id/wake_when"
+            style="@style/BigButton"
+            android:layout_marginTop="0dp"
+            android:textSize="22sp" />
+
+        <Switch
+            android:id="@+id/call_switch"
+            style="@style/BigSwitch"
+            android:layout_marginTop="10dp"
+            android:text="@string/call_switch" />
+
+        <Switch
+            android:id="@+id/notify_switch"
+            style="@style/BigSwitch"
+            android:text="@string/notify_switch" />
+
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_test" />
+
+        <TextView
+            style="@style/Big"
+            android:text="@string/test_hint"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/test_wake"
+            style="@style/BigButton"
+            android:text="@string/test_wake"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/test_call"
+            style="@style/BigButton"
+            android:text="@string/test_call"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/test_notify"
+            style="@style/BigButton"
+            android:text="@string/test_notify"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_update" />
+
+        <TextView
+            android:id="@+id/update_status"
+            style="@style/Big"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/check_update"
+            style="@style/BigButton"
+            android:text="@string/check_update"
+            android:textSize="22sp" />
+    </LinearLayout>
+</ScrollView>

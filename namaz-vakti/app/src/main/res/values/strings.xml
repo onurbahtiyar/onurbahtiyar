@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Namaz Vakti</string>
+    <string name="next_prayer">SIRADAKİ NAMAZ</string>
+    <string name="read_aloud">SESLİ OKU</string>
+    <string name="settings">AYARLAR</string>
+    <string name="setup_missing">Eksik izin var. Alarm çalmayabilir. Düzeltmek için dokunun.</string>
+
+    <string name="wake_title">Sabah namazı</string>
+    <string name="stop">KAPAT</string>
+    <string name="snooze">10 DAKİKA ERTELE</string>
+    <string name="calling">Namaz Vakti arıyor…</string>
+    <string name="answer">AÇ</string>
+    <string name="ring_time_label">Vakit</string>
+
+    <string name="section_place">Konum</string>
+    <string name="section_permissions">İzinler (hepsi ✓ olmalı)</string>
+    <string name="section_alerts">Uyarılar</string>
+    <string name="section_test">Deneme (10 saniye sonra çalar)</string>
+    <string name="section_update">Güncelleme</string>
+    <string name="test_hint">Düğmeye basın, telefonu kilitleyip bekleyin.</string>
+    <string name="wake_switch">Sabah alarmı</string>
+    <string name="call_switch">Yarım saat kala ara</string>
+    <string name="notify_switch">Vakit girince bildirim</string>
+    <string name="test_wake">Sabah alarmını dene</string>
+    <string name="test_call">Aramayı dene</string>
+    <string name="test_notify">Bildirimi dene</string>
+    <string name="check_update">Şimdi denetle</string>
+    <string name="app_info">Telefonun uygulama ayarlarını aç</string>
+    <string name="vendor_hint">Bu marka telefonlarda ayrıca \"Otomatik başlatma\" ve \"Kilit ekranında göster\" seçeneklerini açın.</string>
+    <string name="back">ANA EKRAN</string>
+</resources>
