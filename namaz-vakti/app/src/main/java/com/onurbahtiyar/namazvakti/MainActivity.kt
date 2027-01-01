@@ -23,6 +23,7 @@ class MainActivity : Activity() {
     private lateinit var prefs: Prefs
     private var repo: TimesRepo? = null
     private var speaker: Speaker? = null
+    private var onScreen = false
 
     override fun attachBaseContext(base: Context) = super.attachBaseContext(base.withReadableFont())
 
@@ -39,6 +40,7 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
+        onScreen = true
         if (RingService.state != null) startActivity(RingActivity.intent(this))
         if (speaker == null) speaker = Speaker(this)
         reload()
@@ -46,12 +48,13 @@ class MainActivity : Activity() {
             SyncJob.schedule(this)
             thread {
                 SyncJob.refreshTimes(applicationContext)
-                main.post { if (!isDestroyed) reload() }
+                main.post { if (onScreen) reload() }
             }
         }
     }
 
     override fun onStop() {
+        onScreen = false
         main.removeCallbacksAndMessages(null)
         speaker?.close()
         speaker = null

@@ -134,7 +134,8 @@ class RingService : Service() {
 
         val bundled = Uri.parse("android.resource://$packageName/${R.raw.alarm}")
         // Telefonun kendi sesi okunamıyorsa (silinmiş dosya, kilitli açılış) uygulamadaki ses çalar.
-        for (uri in listOfNotNull(RingtoneManager.getActualDefaultRingtoneUri(this, type), bundled)) {
+        val own = runCatching { RingtoneManager.getActualDefaultRingtoneUri(this, type) }.getOrNull()
+        for (uri in listOfNotNull(own, bundled)) {
             val p = MediaPlayer()
             try {
                 p.setAudioAttributes(attrs)
